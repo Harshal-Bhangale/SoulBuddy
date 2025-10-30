@@ -1,17 +1,22 @@
 const express = require('express');
-const { signup, login } = require('./UserAuthController');
-const { getProfile } = require('./UserAuthController');
+
+// ✅ Import protect middleware from utils
+const { protect } = require('../../utils/tokenUtils');
+
+// Import controller functions
+const { signup, login, getProfile } = require('./UserAuthController');
 
 const router = express.Router();
 
-// Define the route for user registration (Signup)
-// This will map to a URL like: POST /api/auth/signup 
+// Routes
+
+// User registration (Signup)
 router.post('/signup', signup);
 
-// Placeholder for the Login Route (we'll implement the logic next)
-// This will map to a URL like: POST /api/auth/login
+// User login
 router.post('/login', login);
 
+// Protected route — only accessible with valid JWT
 router.get('/profile', protect, getProfile);
 
 module.exports = router;

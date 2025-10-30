@@ -1,8 +1,8 @@
+const dotenv = require('dotenv');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
-const dotenv = require('dotenv');
 
 // Load env vars early
 dotenv.config();
